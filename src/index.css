@@ -18,6 +18,12 @@
   .navs-link {
     @apply hover:text-light first:text-secondary hover:bg-primary flex items-center gap-2.5 rounded-full px-3.5 py-2 text-lg transition-all duration-200 last:text-red-900;
   }
+  /* .input {
+    @apply bg-light placeholder:text-secondary focus:outline-primary relative my-10 h-full w-full rounded-md border-none pl-2 focus:border-hidden disabled:bg-black;
+  } */
+  .input {
+    @apply bg-light placeholder:text-secondary focus:outline-primary relative h-full w-full rounded-md border-none pl-2 focus:border-hidden disabled:cursor-not-allowed disabled:bg-blue-200;
+  }
 }
 :root {
   --font-primary: "DM Sans", sans-serif;

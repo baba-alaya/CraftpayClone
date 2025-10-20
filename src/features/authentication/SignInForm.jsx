@@ -2,19 +2,19 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 
 import Input from "../../ui/Input";
-import SpinnerMini from "../../ui/SpinnerMini";
 import useLogin from "./useLogin";
+import Button from "../../ui/button";
 
 function SignInForm() {
   const navigate = useNavigate();
   const { isPending, SignIn } = useLogin();
 
-  const [email, setEmail] = useState("test@gmail.com");
+  const [email, setEmail] = useState("babaalyai@gmail.com");
   const [password, setPassword] = useState("12345678");
 
+  console.log(isPending);
   function handleSubmit(e) {
     e.preventDefault();
-    console.log(isPending);
     if (!email || !password) return;
     if (!email.match(/^[^\s@]+@[^\s@]+\.[^\s@]+$/))
       throw new Error("provide a valid email");
@@ -23,8 +23,8 @@ function SignInForm() {
       { email, password },
       {
         onSettled: () => {
-          setEmail("");
-          setPassword("");
+          // setEmail("");
+          // setPassword("");
         },
       },
     );
@@ -46,14 +46,14 @@ function SignInForm() {
           disabled={isPending}
           value={email}
           type="email"
-          onChange={(e) => setEmail(e.target.value)}
+          onChangeInput={(e) => setEmail(e.target.value)}
         >
           Email address
         </Input>
         <Input
           disabled={isPending}
           value={password}
-          onChange={(e) => setPassword(e.target.value)}
+          onChangeInput={(e) => setPassword(e.target.value)}
           type="password"
         >
           Password
@@ -66,13 +66,7 @@ function SignInForm() {
           Forgot password?
         </a>
 
-        <button
-          disabled={isPending}
-          className="bg-primary text-light outline-primary my-4 flex w-5/6 cursor-pointer items-center justify-center gap-4 rounded-full border border-none px-1 py-2.5 focus:outline-offset-4 disabled:cursor-not-allowed"
-        >
-          {isPending && <SpinnerMini />}
-          <span>Sign in</span>
-        </button>
+        <Button isPending={isPending}>Sign in</Button>
 
         <p className="mt-1">
           i dont have an account?

@@ -14,7 +14,7 @@ function useLogin() {
       console.log("user logged in succesfully");
       navigate("/dashboard");
     },
-    onError: () => toast.error("Provided email or password are incorrect"),
+    onError: () => toast.error("Provided email or password is incorrect"),
   });
 
   return { SignIn, isPending };
