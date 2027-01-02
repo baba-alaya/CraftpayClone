@@ -10,19 +10,22 @@ export async function signIn({ email, password }) {
   return data;
 }
 
-export async function signUp({ email, password, fullname, phone_number }) {
+export async function signUp({
+  email,
+  password,
+  fullname,
+  phone_number: phoneNumber,
+}) {
   const { data, error } = await supabase.auth.signUp({
     email,
     password,
     options: {
       data: {
         fullname,
-        phone_number,
+        phoneNumber,
       },
     },
   });
-  // console.log(error);
-  // console.log(data);
 
   if (error) throw new Error(error.message);
 

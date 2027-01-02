@@ -6,93 +6,57 @@ import { FaHistory } from "react-icons/fa";
 import { FaNewspaper } from "react-icons/fa6";
 import { GiHamburgerMenu } from "react-icons/gi";
 
-function Sidebar() {
+const links = [
+  { label: "Home", icon: HiHome, to: "dashboard" },
+  { label: "Servies", icon: FaMoneyBillTransfer, to: "services" },
+  { label: "Gifts", icon: IoGift, to: "gifts" },
+  { label: "Transactions", icon: FaHistory, to: "transactions" },
+  { label: "More", icon: FaNewspaper, to: "more" },
+];
+
+function Sidebar({ SidebarCollapseLogic }) {
+  const { handleSidebarCollapse, openSidebar } = SidebarCollapseLogic;
+
+  function handleClick() {
+    handleSidebarCollapse();
+  }
+
   return (
-    <div className="border-primary flex flex-col justify-baseline gap-48 border-r pt-3.5 pr-20 pl-25">
-      <header>
+    <div className="flex flex-col justify-baseline gap-4">
+      <header onClick={handleClick}>
         <li className="list-none">
           <GiHamburgerMenu className="text-secondary text-3xl" />
         </li>
       </header>
 
       <ul className="flex flex-col gap-4">
-        {/* <li>
-          <NavLink
-            to="dashboard"
-            className={({ isActive }) =>
-              `nav-link ${isActive && "bg-primary text-light"}`
-            }
-          >
-            <HiHome
-              className={({ isActive }) =>
-                `text-amber-200 ${isActive && "text-light"}`
-              }
-            />
-            <span className="">Home</span>
-          </NavLink>
-        </li> */}
+        {links.map((link, index) => {
+          return (
+            <NavLink
+              key={index}
+              to={link.to}
+              className="flex items-center gap-3"
+            >
+              {({ isActive }) => (
+                <>
+                  {/* Icon */}
+                  <link.icon
+                    className={`text-2xl ${isActive ? "text-blue-500" : "text-gray-500"}`}
+                  />
 
-        {/* <li>
-          <NavLink
-            to="services"
-            className={({ isActive }) =>
-              `nav-link ${isActive && "bg-primary text-light"}`
-            }
-          >
-            <FaMoneyBillTransfer
-              className={({ isActive }) => `${isActive && "text-light"}`}
-            />
-            <span>Services</span>
-          </NavLink>
-        </li>
-
-        <li>
-          <NavLink
-            to="gifts"
-            className={({ isActive }) =>
-              `nav-link ${isActive && "bg-primary text-light"}`
-            }
-          >
-            <IoGift
-              className={({ isActive }) =>
-                `text-secondary ${isActive && "text-light"}`
-              }
-            />
-            <span>Gifts</span>
-          </NavLink>
-        </li>
-
-        <li>
-          <NavLink
-            to="transactions"
-            className={({ isActive }) =>
-              `nav-link ${isActive && "bg-primary text-light"}`
-            }
-          >
-            <FaHistory
-              className={({ isActive }) =>
-                `text-secondary ${isActive && "text-light"}`
-              }
-            />
-            <span>Transactions</span>
-          </NavLink>
-        </li>
-
-        <li>
-          <NavLink
-            to="more"
-            className={({ isActive }) =>
-              `nav-link ${isActive && "bg-primary text-light"}`
-            }
-          >
-            <FaNewspaper
-              className={({ isActive }) =>
-                `text-secondary ${isActive && "text-light"}`
-              }
-            />
-            <span>More</span>
-          </NavLink>
-        </li> */}
+                  {/* Label */}
+                  {openSidebar && (
+                    <span
+                      className={`${isActive ? "text-green-500" : "text-gray-700"}`}
+                    >
+                      {link.label}
+                    </span>
+                  )}
+                </>
+              )}
+            </NavLink>
+          );
+        })}
       </ul>
     </div>
   );

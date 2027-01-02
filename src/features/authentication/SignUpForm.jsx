@@ -20,6 +20,8 @@ function AuthForm() {
 
   function onSubmit(data) {
     const { refferal_code, confirm_password, ...credentials } = data;
+
+    console.log(credentials);
     Signup(credentials);
   }
 
@@ -121,7 +123,7 @@ function AuthForm() {
           </span>
         </p>
 
-        <Button>Sign up</Button>
+        <Button mainBtntype={true}>Sign up</Button>
 
         <p>
           already have an account?

@@ -21,8 +21,6 @@ function AuthLayout() {
     [authParams, navigate, setSearchParams],
   );
 
-  if (authParams === "verify-otp") return <OtpForm />;
-
   return (
     <div className="bg-light grid h-dvh grid-cols-2">
       <AuthHero />

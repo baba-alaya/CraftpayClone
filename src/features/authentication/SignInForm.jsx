@@ -9,8 +9,8 @@ function SignInForm() {
   const navigate = useNavigate();
   const { isPending, SignIn } = useLogin();
 
-  const [email, setEmail] = useState("babaalyai@gmail.com");
-  const [password, setPassword] = useState("12345678");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
 
   console.log(isPending);
   function handleSubmit(e) {
@@ -23,8 +23,8 @@ function SignInForm() {
       { email, password },
       {
         onSettled: () => {
-          // setEmail("");
-          // setPassword("");
+          setEmail("");
+          setPassword("");
         },
       },
     );
@@ -66,7 +66,9 @@ function SignInForm() {
           Forgot password?
         </a>
 
-        <Button isPending={isPending}>Sign in</Button>
+        <Button mainBtntype={true} isPending={isPending}>
+          Sign in
+        </Button>
 
         <p className="mt-1">
           i dont have an account?
